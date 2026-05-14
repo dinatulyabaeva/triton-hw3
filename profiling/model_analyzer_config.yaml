@@ -1,0 +1,22 @@
+model_repository: /models
+
+profile_models:
+  add_model:
+    parameters:
+      concurrency:
+        start: 1
+        stop: 16
+        step: 2
+    model_config_parameters:
+      instance_group:
+        - kind: KIND_CPU
+          count: 1
+        - kind: KIND_CPU
+          count: 2
+        - kind: KIND_CPU
+          count: 4
+
+perf_analyzer_flags:
+  input-data: random
+
+export_path: /workspace/model_analyzer_results
